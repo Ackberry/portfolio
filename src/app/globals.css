@@ -43,27 +43,6 @@ a {
   color: var(--bg);
 }
 
-.mini-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--bg);
-}
-
-.mini-bg canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.mini-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.32);
-}
-
 .mini-site {
   min-height: 100vh;
   display: flex;
@@ -211,10 +190,10 @@ h1 {
 
 .mini-block h2 {
   margin-bottom: 0;
-  color: var(--dim);
-  font-size: 0.78rem;
+  color: var(--fg);
+  font-size: 0.85rem;
   font-weight: 650;
-  line-height: 1.8;
+  line-height: 1.7;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -363,93 +342,82 @@ h1 {
   font-size: inherit;
 }
 
-/* A temporary, decorative layer. The real page remains in normal flow. */
-.swarm-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  overflow: hidden;
+.mini-intro-header {
+  display: grid;
+  gap: 28px;
 }
 
-.swarm-cursor {
+.mini-intro-calendar {
+  position: relative;
+  max-width: 100%;
+  padding-top: 34px;
+  overflow-x: auto;
+  color: var(--muted);
+}
+
+.mini-calendar-link {
   position: absolute;
   top: 0;
-  left: 0;
-  opacity: 0;
-  will-change: transform;
-  filter: drop-shadow(0 1px 2px #000b);
+  right: 0;
+  min-height: 26px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
 }
 
-.swarm-cursor span {
-  position: absolute;
-  top: 20px;
-  left: 14px;
-  padding: 2px 5px;
-  border-radius: 2px;
-  background: rgb(0 0 0 / 72%);
-  color: #a3a3a3;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: .02em;
-  white-space: nowrap;
-  font-size: 9px;
-  line-height: 1.4;
-  font-weight: 400;
+.mini-calendar-link svg {
+  width: 13px;
+  height: 13px;
 }
 
-.swarm-frame {
-  position: absolute;
-  opacity: 0;
-  border: 1px solid currentColor;
+.mini-split-sections {
+  display: grid;
+  gap: 28px;
+  margin-top: 28px;
 }
 
-.swarm-frame::before,
-.swarm-frame::after {
-  content: '';
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #111;
-  border: 1px solid currentColor;
-}
-.swarm-frame::before { top: -2px; left: -2px; }
-.swarm-frame::after { bottom: -2px; right: -2px; }
+@media (min-width: 1024px) {
+  .mini-site:has(.mini-shell-split) {
+    align-items: flex-start;
+    padding: 88px 48px 56px;
+  }
 
-.swarm-controls {
-  display: none;
-  position: fixed;
-  z-index: 50;
-  bottom: 20px;
-  right: 24px;
-  align-items: center;
-  gap: 20px;
-  font-size: 11px;
-  letter-spacing: .02em;
-}
+  .mini-nav-inner {
+    width: min(100%, 1560px);
+    padding: 0 48px;
+  }
 
-.swarm-controls.is-active {
-  padding: 5px 5px 5px 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #111e;
-  backdrop-filter: blur(12px);
-}
+  .mini-shell-split {
+    width: min(100%, 1560px);
+  }
 
-.swarm-controls button {
-  min-height: 36px;
-  padding: 8px 13px;
-  color: var(--muted);
-  background: #111;
-  border: 1px solid var(--line-soft);
-  border-radius: 999px;
-  cursor: pointer;
-  font: inherit;
-}
-.swarm-controls button:hover { color: white; border-color: var(--line); }
-.swarm-controls button:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
-.swarm-status { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-.swarm-status i { width: 5px; height: 5px; border-radius: 50%; background: #b7b7b7; }
+  .mini-intro-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
 
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .swarm-controls { display: flex; }
+  .mini-split-sections {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+
+  .mini-shell-split .mini-block {
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .mini-shell-split .mini-list {
+    gap: 10px;
+  }
+
+  .mini-shell-split .mini-list li {
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 16px;
+    padding-bottom: 10px;
+  }
 }

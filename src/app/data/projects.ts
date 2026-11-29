@@ -18,4 +18,5 @@ export const projects = [
   ['This Website', 'the portfolio you are looking at', 'https://github.com/ackberry/portfolio'],
 ] as const satisfies readonly Project[]
 
-export const featuredProjects = projects.slice(0, 5)
+export const featuredProjects = projects.slice(0, 10)
+export const extraProjects = projects.slice(10)
