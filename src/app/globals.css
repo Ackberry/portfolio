@@ -75,7 +75,7 @@ button:focus-visible {
 }
 
 .tile-nav[data-revealed="true"] a {
-  border-bottom: 1px solid #fff;
+  border-bottom: 1px solid #14110f;
   pointer-events: auto;
 }
 

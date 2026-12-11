@@ -16,7 +16,7 @@ type TileRun = {
 
 // Coordinates are relative to the grid anchor. A one-letter run pins one cell.
 const RUNS: readonly TileRun[] = [
-  { row: 0, column: -5, text: NAME.toUpperCase(), color: 'pine' },
+  { row: 0, column: -5, text: NAME.toUpperCase(), color: 'bone' },
   { row: 2, column: -4, text: ROLE.toUpperCase(), color: 'bone' },
   { row: 3, column: -10, text: INCOMING.toUpperCase(), color: 'bone' },
 ]
@@ -31,8 +31,8 @@ const NARROW_INTRO: readonly TileRun[] = [
 ]
 
 const LINKS: readonly TileRun[] = [
-  { row: 6, column: -9, text: 'PROJECTS', color: 'moss', href: '/projects' },
-  { row: 6, column: 0, text: 'EXPERIENCE', color: 'moss', href: '/experience' },
+  { row: 6, column: -9, text: 'PROJECTS', color: 'bone', href: '/projects' },
+  { row: 6, column: 0, text: 'EXPERIENCE', color: 'bone', href: '/experience' },
 ]
 
 type TileOverride = {
