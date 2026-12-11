@@ -1,11 +1,12 @@
 import type { PinnedCell } from './pinnedLayout'
 
 export const RAIN_BUILD_SECONDS = 2
+const PATTERN_START_MIN_SECONDS = 1
 const PATTERN_START_RANGE = 1
 const PATTERN_BUILD_SECONDS = 2
 
 export function createTileTiming(random = Math.random) {
-  const start = RAIN_BUILD_SECONDS + random() * PATTERN_START_RANGE
+  const start = PATTERN_START_MIN_SECONDS + random() * PATTERN_START_RANGE
   const scheduled = new Map<string, number>()
 
   return {
