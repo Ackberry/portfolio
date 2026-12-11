@@ -1,5 +1,5 @@
-import HomePage from './home/page'
+import TokenfallLanding from './components/TokenfallLanding'
 
-export default function Page() {
-  return < HomePage />
+export default function HomePage() {
+  return <TokenfallLanding />
 }

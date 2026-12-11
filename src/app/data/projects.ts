@@ -18,6 +18,3 @@ export const projects = [
   ['Crypto News Bot', 'telegram bot for crypto prices and news', 'https://github.com/ackberry/co1ncraze'],
   ['This Website', 'the portfolio you are looking at', 'https://github.com/ackberry/portfolio'],
 ] as const satisfies readonly Project[]
-
-export const featuredProjects = projects.slice(0, 10)
-export const extraProjects = projects.slice(10)
