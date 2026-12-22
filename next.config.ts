@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
         // combined with statusCode. 302 is the temporary redirect this path needs.
         statusCode: 302,
       },
+      {
+        source: '/hi',
+        destination: 'https://open.spotify.com/track/5ZAMlvo6ZUjVRZOGu2bJib?si=27171d2b8a474d97',
+        statusCode: 302,
+      },
     ];
   },
   async headers() {
